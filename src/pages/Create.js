@@ -1,5 +1,3 @@
-}
-src/pages/Create.js
 import { useState } from "react";
 import { ethers } from "ethers";
 

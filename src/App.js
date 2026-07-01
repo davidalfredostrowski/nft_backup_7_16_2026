@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, {useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ethers } from "ethers";
 
@@ -6,9 +6,9 @@ import { ethers } from "ethers";
 //import Marketplace from "./abis/Marketplace.json";
 
 import NFT from './contractsData/NFT.json'
-import NFT-address './contractsData/NFT-address/json'
+import NFTAddress from './contractsData/NFT-address.json'
 import Marketplace from './contractsData/Marketplace.json'
-import Marketplace-address from './contractsData/Marketplace-address.json'
+import MarketplaceAddress from './contractsData/Marketplace-address.json'
 
 
 
@@ -20,7 +20,7 @@ import Create from "./pages/Create";
 //import MyListedItems from "./pages/MyListedItems";
 //import MyPurchases from "./pages/MyPurchases";
 
-class App extends Component {
+function  App() {
   const [provider, setProvider] = useState(null);
   const [signer, setSigner] = useState(null);
   const [contract, setContract] = useState(null);
@@ -39,29 +39,28 @@ class App extends Component {
        setProvider(web3Provider);
        const signer = await web3Provider.getSigner(0);
 
-       const nftInstance = new ethers.Contract(NFT-address, NFT, signer);
-       const marketplaceContract = new ethers.Contract(Marketplace-address, Markplace, signer);
+       const nftInstance = new ethers.Contract(NFTAddress, NFT, signer);
+       const marketplaceContract = new ethers.Contract(MarketplaceAddress, Marketplace, signer);
        setSigner(signer);
-       setNFT(nftIstance);
+       setNFT(nftInstance);
        setMarketplace(marketplaceContract);
       }
     initialize();
-  },  [NFT, NFT-address, Marketplace, Marketplace-address]);
+  },  [NFT, NFTAddress, Marketplace, MarketplaceAddress]);
 
-	state = {
-    provider: null,
-    signer: null,
-    account: "",
-    balance: "0",
-    network: "",
-    contract: null,
-    Marketplacecontract: null,
-    loading: true,
-  };
+//	state = {
+//    provider: null,
+//    signer: null,
+//    account: "",
+//    balance: "0",
+//    network: "",
+//    contract: null,
+//    Marketplacecontract: null,
+//    loading: true,
+//  };
 
 
 
-  render() {
     return (
       <BrowserRouter>
         <NavBar  />
@@ -80,8 +79,8 @@ class App extends Component {
               path="/"
               element={
                 <Home
-                  marketplace={this.state.Marketplacecontract}
-                  nft={this.state.contract}
+                  marketplace={this.state.marketplace}
+                  nft={this.state.nft}
                   account={this.state.account}
                 />
               }
@@ -91,8 +90,8 @@ class App extends Component {
               path="/create"
               element={
                 <Create
-                  marketplace={this.state.Marketplacecontract}
-                  nft={this.state.contract}
+                  marketplace={this.state.marketplace}
+                  nft={this.state.nft}
                   account={this.state.account}
                   marketplaceAddress={marketplaceAddress}
                 />
@@ -104,6 +103,5 @@ class App extends Component {
       </BrowserRouter>
     );
   }
-}
 
 export default App;
