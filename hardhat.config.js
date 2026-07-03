@@ -7,7 +7,7 @@ paths: {
   },
         networks: {
                 localhost: {
-                        url: "http://ec2-18-237-123-200.us-west-2.compute.amazonaws.com:8545"
+                        url: "http://ec2-100-23-86-152.us-west-2.compute.amazonaws.com:8545"
             ,           chainID: 1337
 
                 }

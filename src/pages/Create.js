@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { ethers } from "ethers";
 
-function Create({ marketplace, nft, account, marketplaceAddress }) {
+
+
+function Create({ marketplace, nft, marketplaceAddress }) {
+
+//function Create({ marketplace, nft, account, marketplaceAddress }) {
+
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
   const [name, setName] = useState("");
@@ -44,7 +49,7 @@ function Create({ marketplace, nft, account, marketplaceAddress }) {
         throw new Error(err.error || `HTTP ${res.status}`);
       }
       const data = await res.json();
-      setResult(data);
+      //setResult(data);
       setStatus("Uploaded!");
     } catch (err) {
       setStatus(`Error: ${err.message}`);
@@ -72,6 +77,9 @@ function Create({ marketplace, nft, account, marketplaceAddress }) {
 //      const tokenURI = metadataUpload.gatewayUrl || metadataUpload.ipfsUri;
 
       setStatus("Minting NFT...");
+      //dummy
+      const tokenURI  = "http://test"
+      //
       const mintTx = await nft.mint(tokenURI);
       await mintTx.wait();
 
@@ -103,7 +111,6 @@ function Create({ marketplace, nft, account, marketplaceAddress }) {
     <div>
       <h1>Create NFT</h1>
 
-      <p>Creator: {account}</p>
 
       <form onSubmit={createNFT}>
         <input
