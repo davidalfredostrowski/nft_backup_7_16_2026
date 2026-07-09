@@ -1,10 +1,7 @@
 import React, {useState, useEffect } from "react";
-//import  { useRef } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ethers } from "ethers";
 
-//import NFT from "./abis/NFT.json";
-//import Marketplace from "./abis/Marketplace.json";
 
 import NFT from './contractsData/NFT.json'
 import NFTAddress from './contractsData/NFT-address.json'
@@ -26,7 +23,7 @@ function  App() {
   const [signer, setSigner] = useState(null);
   const [contract, setContract] = useState(null);
   const [details, setDetails] = useState({});
-  const [nft, setNFT] = useState(null);
+  const [nft, setNFT] = useState([]);
   const [marketplace, setMarketplace] = useState([]);
   const [form, setForm] = useState({ name: "", url: "", imageURL: "", description: "", beneficiary: "" });
     const [loading, setLoading] = useState(true);
@@ -37,7 +34,7 @@ function  App() {
 
   const loadBlockchainData = async () => {
      try {
-       const web3Provider = new ethers.JsonRpcProvider("http://ec2-54-202-106-62.us-west-2.compute.amazonaws.com:8545");
+       const web3Provider = new ethers.JsonRpcProvider("http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:8545");
        //const web3Provider = new BrowserProvider(window.ethereum);
        setProvider(web3Provider);
        const signer = await web3Provider.getSigner(0);
