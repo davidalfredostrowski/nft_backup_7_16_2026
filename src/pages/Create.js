@@ -35,7 +35,7 @@ function Create({ marketplace, nft, marketplaceAddress }) {
       fd.append("file", file);
       fd.append("name", file.name);
 
-      const url = "http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:3001/api/upload";
+      const url = "http://ec2-54-187-174-73.us-west-2.compute.amazonaws.com:3001/api/upload";
 
 
 
@@ -45,44 +45,44 @@ function Create({ marketplace, nft, marketplaceAddress }) {
         throw new Error(err.error || `HTTP ${res.status}`);
       }
       const data = await res.json();
+      console.log("data.gatewayUrl")
+      console.log(data.gatewayUrl)
       setResult(data);
       setStatus("Uploaded!");
+
+
+     const mintTx = await nft.mint(data.gatewayUrl);
+     await mintTx.wait();
+
+      const tokenId = await nft.tokenCount();
+      console.log("tokenId", tokenId);
+      setStatus("Approving marketplace...");
+      const approveTx = await nft.approve(marketplaceAddress.address, tokenId);
+      //await approveTx.wait();
+      console.log("finished nft approval");
+      
+      console.log( "price");
+      console.log(price);
+      const listingPrice = ethers.parseEther(price);
+
+      setStatus("Listing NFT on marketplace...");
+      const listTx = await marketplace.makeItem(
+        await nft.getAddress(),
+        tokenId,
+        listingPrice
+      );
+
+      await listTx.wait();
+
+      setStatus(`NFT created and listed. Token ID: ${tokenId.toString()}`);
+
+
+
+
     } catch (err) {
       setStatus(`Error: ${err.message}`);
     }
     
-//      if (!file || !name || !description || !price) {
-//        setStatus("Please complete all fields.");
-//        return;
-//      }
-
-
-      //const imageUrl = imageUpload.gatewayUrl || imageUpload.ipfsUri;
-      //setName("test1");
-      //setDescription("test2");	  
-      const imageUrl = "httptest3";
-	 const metadata = {
-        name,
-        description,
-        image: imageUrl,
-      };
-console.log( "metadata");
-console.log( metadata );
-      setStatus("Uploading metadata to Pinata...");
-
-const url2 ="http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:3001/api/upload-json";
-	  const res = await fetch( url2 , {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(metadata),
-  });
-
-  if (!res.ok) {
-    throw new Error("Metadata upload failed");
-  }
-
 
 
 
@@ -96,7 +96,15 @@ const url2 ="http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:3001/api/u
       <h1>Upload a .jpg to Pinata (IPFS)</h1>
 
       <form onSubmit={upload} style={{ display: "grid", gap: 12 }}>
-        <input type="file" accept="image/jpeg" onChange={onPick} />
+          <input
+          placeholder="Price in ETH"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+        />
+
+        <br />
+
+	  <input type="file" accept="image/jpeg" onChange={onPick} />
         {preview && (
           <img
             src={preview}
@@ -116,7 +124,7 @@ const url2 ="http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:3001/api/u
           <div><strong>ipfs://</strong> {result.ipfsUri}</div>
           <div>
             <strong>Gateway:</strong>{" "}
-            <a href={result.gatewayUrl} target="_blank" rel="noreferrer">
+     <a href={result.gatewayUrl} target="_blank" rel="noreferrer">
               {result.gatewayUrl}
             </a>
           </div>

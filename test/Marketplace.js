@@ -27,11 +27,9 @@ describe("Marketplace", function () {
 
     NFT = await ethers.getContractFactory("NFT");
     nft = await NFT.deploy();
-    //await nft.waitForDeployment();
 
     Marketplace = await ethers.getContractFactory("Marketplace");
     marketplace = await Marketplace.deploy(feePercent);
-    //await marketplace.waitForDeployment();
 
     // seller mints NFT
     nftAddress = await nft.getAddress(); 
@@ -101,7 +99,6 @@ describe("Marketplace", function () {
 
     it("increments itemCount after listing", async function () {
       await marketplace.connect(seller).makeItem(nftAddress, 1, price);
-
       expect(await marketplace.getItemCount()).to.equal(1);
     });
   });
@@ -114,9 +111,7 @@ describe("Marketplace", function () {
 
     it("calculates total price correctly", async function () {
       const totalPrice = await marketplace.getTotalPrice(1);
-
-//      const expectedTotalPrice = price.mul(100 + feePercent).div(100);
-const expectedTotalPrice = (price * BigInt(100 + feePercent)) / 100n;
+      const expectedTotalPrice = (price * BigInt(100 + feePercent)) / 100n;
       expect(totalPrice).to.equal(expectedTotalPrice);
     });
 

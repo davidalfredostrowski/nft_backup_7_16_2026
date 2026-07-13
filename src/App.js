@@ -34,13 +34,19 @@ function  App() {
 
   const loadBlockchainData = async () => {
      try {
-       const web3Provider = new ethers.JsonRpcProvider("http://ec2-54-201-141-92.us-west-2.compute.amazonaws.com:8545");
+       const web3Provider = new ethers.JsonRpcProvider("http://ec2-54-187-174-73.us-west-2.compute.amazonaws.com:8545");
        //const web3Provider = new BrowserProvider(window.ethereum);
        setProvider(web3Provider);
        const signer = await web3Provider.getSigner(0);
 
-       const nftInstance = new ethers.Contract(NFTAddress, NFT, signer);
-       const marketplaceContract = new ethers.Contract(MarketplaceAddress, Marketplace, signer);
+       const nftInstance = new ethers.Contract(NFTAddress.address, NFT.abi, signer);
+       const tokenId = await nftInstance.tokenCount();
+      console.log("*&*tokenId = ", tokenId);
+
+
+
+
+       const marketplaceContract = new ethers.Contract(MarketplaceAddress.address, Marketplace.abi , signer);
        setSigner(signer);
        setNFT(nftInstance);
        setMarketplace(marketplaceContract);
