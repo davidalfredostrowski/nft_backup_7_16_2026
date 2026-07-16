@@ -34,7 +34,7 @@ function  App() {
 
   const loadBlockchainData = async () => {
      try {
-       const web3Provider = new ethers.JsonRpcProvider("http://ec2-54-187-174-73.us-west-2.compute.amazonaws.com:8545");
+       const web3Provider = new ethers.JsonRpcProvider("http://ec2-34-219-82-204.us-west-2.compute.amazonaws.com:8545");
        //const web3Provider = new BrowserProvider(window.ethereum);
        setProvider(web3Provider);
        const signer = await web3Provider.getSigner(0);
@@ -47,10 +47,14 @@ function  App() {
 
 
        const marketplaceContract = new ethers.Contract(MarketplaceAddress.address, Marketplace.abi , signer);
+       const itemCnt = await marketplaceContract.getItemCount(); 
+       console.log("**itemCnt", itemCnt);
        setSigner(signer);
        setNFT(nftInstance);
        setMarketplace(marketplaceContract);
-      } catch (err) {
+       setLoading(false); 
+
+     } catch (err) {
       console.error(err);
       setLoading(false);
     }
@@ -66,7 +70,12 @@ function  App() {
     return (
       <BrowserRouter>
         <NavBar  />
-          <Routes>
+          <div>
+          {loading ? (
+           <h2>Loading blockchain data...</h2>
+	  ) : (
+
+	    <Routes>
             <Route
               path="/"
               element={
@@ -89,7 +98,8 @@ function  App() {
             />
 
           </Routes>
-        
+       	  )} 
+   </div> 
       </BrowserRouter>
     );
   }

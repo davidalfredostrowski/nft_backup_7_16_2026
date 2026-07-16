@@ -35,7 +35,7 @@ function Create({ marketplace, nft, marketplaceAddress }) {
       fd.append("file", file);
       fd.append("name", file.name);
 
-      const url = "http://ec2-54-187-174-73.us-west-2.compute.amazonaws.com:3001/api/upload";
+      const url = "http://ec2-34-219-82-204.us-west-2.compute.amazonaws.com:3001/api/upload";
 
 
 
@@ -76,7 +76,8 @@ function Create({ marketplace, nft, marketplaceAddress }) {
 
       setStatus(`NFT created and listed. Token ID: ${tokenId.toString()}`);
 
-
+      const itemCnt  = await marketplace.getItemCount()
+ console.log("itemCnt", itemCnt);
 
 
     } catch (err) {
